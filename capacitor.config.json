@@ -1,0 +1,9 @@
+{
+  "appId": "ir.mohandesmasalih.pro",
+  "appName": "مهندس مصالح پرو",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
