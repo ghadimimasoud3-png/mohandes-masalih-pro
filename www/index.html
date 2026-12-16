@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مهندس مصالح پرو</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f5f5f5;font-family:Tahoma,Arial;line-height:1.8}
+header{background:#17263d;padding:22px;text-align:center;border-bottom:3px solid #d5a84c}
+h1{color:#e5bd68;margin:0;font-size:23px}
+header p{margin:5px;color:#c5ceda}
+main{max-width:850px;margin:auto;padding:16px}
+.card{background:#1b2b42;border:1px solid #344760;border-radius:14px;padding:17px;margin:15px 0}
+h2{font-size:18px;color:#e5bd68;margin-top:0}
+label{display:block;margin:10px 0 4px}
+input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #52647a;background:#101c2c;color:white;font-size:15px}
+button{border:0;border-radius:9px;padding:11px 16px;background:#d5a84c;color:#172033;font-weight:bold;font-size:15px;margin-top:12px;cursor:pointer}
+.result{background:#101c2c;padding:13px;border-radius:9px;margin-top:12px;color:#f1d38b}
+nav{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:15px 0}
+nav button{margin:0}
+.hidden{display:none}
+.item{border-bottom:1px solid #40516a;padding:10px 0}
+small{color:#aebbd0}
+</style>
+</head>
+<body>
+<header>
+<h1>مهندس مصالح پرو</h1>
+<p>دستیار هوشمند محاسبات و مدیریت پروژه ساختمانی</p>
+</header>
+<main>
+<nav>
+<button onclick="show('calc')">محاسبات مصالح</button>
+<button onclick="show('estimate')">متره و برآورد</button>
+<button onclick="show('project')">مدیریت پروژه</button>
+<button onclick="show('shopping')">فهرست خرید</button>
+</nav>
+
+<section id="calc" class="card">
+<h2>محاسبه مصالح ساختمانی</h2>
+<label>نوع محاسبه</label>
+<select id="kind">
+<option value="concrete">حجم بتن (متر مکعب)</option>
+<option value="mortar">حجم ملات (متر مکعب)</option>
+<option value="tile">کاشی و سرامیک (متر مربع)</option>
+<option value="paint">رنگ (متر مربع)</option>
+<option value="brick">تعداد آجر (تقریبی)</option>
+</select>
+<label>طول (متر)</label><input id="length" type="number" step="any" value="5">
+<label>عرض (متر)</label><input id="width" type="number" step="any" value="4">
+<label>ارتفاع یا ضخامت (متر)</label><input id="height" type="number" step="any" value="0.1">
+<label>درصد پرت مصالح</label><input id="waste" type="number" value="5">
+<button onclick="calculate()">محاسبه کن</button>
+<div id="calcResult" class="result">نتیجه محاسبه اینجا نمایش داده می‌شود.</div>
+</section>
+
+<section id="estimate" class="card hidden">
+<h2>متره و برآورد هزینه</h2>
+<label>شرح مصالح یا عملیات</label><input id="desc" placeholder="مثلاً سیمان">
+<label>مقدار</label><input id="qty" type="number" step="any">
+<label>قیمت واحد (تومان)</label><input id="price" type="number">
+<button onclick="addEstimate()">افزودن به برآورد</button>
+<div id="estimateList"></div>
+<div class="result" id="total">جمع کل: ۰ تومان</div>
+<button onclick="print()">چاپ / ذخیره PDF</button>
+<button onclick="exportCSV()">خروجی CSV</button>
+</section>
+
+<section id="project" class="card hidden">
+<h2>ثبت پروژه ساختمانی</h2>
+<label>نام پروژه</label><input id="projectName">
+<label>نام کارفرما</label><input id="owner">
+<label>محل پروژه</label><input id="place">
+<label>بودجه (تومان)</label><input id="budget" type="number">
+<button onclick="saveProject()">ذخیره پروژه</button>
+<div id="projectResult" class="result"></div>
+</section>
+
+<section id="shopping" class="card hidden">
+<h2>فهرست خرید مصالح</h2>
+<label>نام کالا</label><input id="buyName">
+<label>مقدار مورد نیاز</label><input id="buyQty">
+<button onclick="addBuy()">افزودن به فهرست</button>
+<div id="buyList"></div>
+</section>
+</main>
+<script>
+let estimates=JSON.parse(localStorage.estimates||'[]');
+let buys=JSON.parse(localStorage.buys||'[]');
+function show(id){
+document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function calculate(){
+let l=+length.value,w=+width.value,h=+height.value,p=+waste.value/100;
+let k=kind.value,v=l*w*(k==='tile'||k==='paint'?1:h)*(1+p);
+let unit='متر مکعب';
+if(k==='tile'||k==='paint'){v=l*w*(1+p);unit='متر مربع'}
+if(k==='brick'){v=Math.ceil(l*w*h*500*(1+p));unit='عدد آجر تقریبی'}
+calcResult.innerText='مقدار مورد نیاز: '+(k==='brick'?v:v.toFixed(3))+' '+unit;
+}
+function addEstimate(){
+let d=document.getElementById('desc').value;
+let q=+document.getElementById('qty').value;
+let p=+document.getElementById('price').value;
+if(!dq<=0p<0)return alert('اطلاعات را کامل وارد کنید');
+estimates.push({d,q,p});
+localStorage.estimates=JSON.stringify(estimates);
+renderEstimate();
+}
+function renderEstimate(){
+estimateList.innerHTML='';
+let sum=0;
+estimates.forEach((x,i)=>{
+let t=x.q*x.p;sum+=t;
+estimateList.innerHTML+=<div class="item">${x.d} | ${x.q} × ${x.p.toLocaleString('fa-IR')} = ${t.toLocaleString('fa-IR')} تومان <button onclick="removeEstimate(${i})">حذف</button></div>;
+});
+total.innerText='جمع کل: '+sum.toLocaleString('fa-IR')+' تومان';
+}
+function removeEstimate(i){estimates.splice(i,1);localStorage.estimates=JSON.stringify(estimates);renderEstimate()}
+function saveProject(){
+let data={name:projectName.value,owner:owner.value,place:place.value,budget:budget.value};
+localStorage.project=JSON.stringify(data);
+projectResult.innerText='پروژه ذخیره شد: '+data.name+' | کارفرما: '+data.owner+' | محل: '+data.place;
+}
+function addBuy(){
+let n=buyName.value,q=buyQty.value;
+if(!n||!q)return alert('نام و مقدار را وارد کنید');
+buys.push({n,q,done:false});
+localStorage.buys=JSON.stringify(buys);renderBuys();
+}
+function renderBuys(){
+buyList.innerHTML='';
+buys.forEach((x,i)=>{
+buyList.innerHTML+=<div class="item"><label><input type="checkbox" style="width:auto" ${x.done?'checked':''} onchange="toggleBuy(${i})"> ${x.n} — ${x.q}</label></div>;
+});
+}
+function toggleBuy(i){buys[i].done=!buys[i].done;localStorage.buys=JSON.stringify(buys);renderBuys()}
+function exportCSV(){
+let rows=['شرح,مقدار,قیمت واحد,جمع'];
+estimates.forEach(x=>rows.push([x.d,x.q,x.p,x.q*x.p].join(',')));
+let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\n')],{type:'text/csv;charset=utf-8'}));
+a.download='baravord.csv';a.click();
+}
+renderEstimate();renderBuys();
+if(localStorage.project){
+let p=JSON.parse(localStorage.project);
+projectResult.innerText='پروژه ذخیره‌شده: '+p.name;
+}
+</script>
+</body>
+</html>
