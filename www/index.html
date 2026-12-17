@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101c33">
-<title>مهندس مصالح پرو</title>
+<title>مهندس مصالح پرو | نسخه حرفه‌ای</title>
 <style>
 :root{--bg:#f3f5f9;--navy:#101c33;--navy2:#1a2b49;--gold:#d5a843;--ink:#17243a;--muted:#6d788b;--line:#e4e8ef;--white:#fff;--green:#16845b;--red:#c44949}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;font-size:14px;line-height:1.8}
 header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:22px 16px 18px;box-shadow:0 5px 20px #14233b22}
-.wrap{max-width:1100px;margin:auto;padding:0 14px}header h1{font-size:23px;margin:0;color:#fff}header p{margin:4px 0 0;color:#c8d1df;font-size:12px}
+.wrap{max-width:1180px;margin:auto;padding:0 14px}header h1{font-size:23px;margin:0;color:#fff}header p{margin:4px 0 0;color:#c8d1df;font-size:12px}
 nav{display:flex;gap:8px;overflow:auto;padding:12px 0;scrollbar-width:thin}
 nav button{white-space:nowrap;border:1px solid #dfe4ec;background:#fff;color:var(--navy);padding:9px 13px;border-radius:12px;font:inherit;cursor:pointer}
 nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -24,165 +24,111 @@ button{font-family:inherit}.btn{border:0;border-radius:10px;background:var(--nav
 .actions{display:flex;gap:8px;flex-wrap:wrap}.result{margin-top:14px;padding:13px;border-radius:12px;background:#f2f6fb;border:1px solid #e1e8f1;display:none}.result.show{display:block}.result strong{color:var(--green);font-size:18px}
 .muted{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#f6f8fb;border-radius:12px;padding:12px}.stat b{display:block;font-size:20px;color:var(--navy)}
 table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 8px;font-size:12px}th{background:#f6f8fb;color:var(--muted)}
-.tablewrap{overflow:auto} .empty{color:var(--muted);text-align:center;padding:20px}
+.tablewrap{overflow:auto}.empty{color:var(--muted);text-align:center;padding:20px}
 .item-actions button{margin:0 2px;padding:5px 8px;font-size:11px}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-@media(max-width:600px){header h1{font-size:20px}.card{padding:13px}.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:1/-1}}
+canvas{width:100%;height:430px;background:#101c33;border-radius:12px;display:block;touch-action:pan-y}
+.notice{padding:10px 12px;border-radius:10px;background:#fff8e7;border:1px solid #f0dfb2;color:#69501a;font-size:12px;margin-top:10px}
+.badge{display:inline-block;background:#edf1f7;color:#243651;border-radius:20px;padding:3px 9px;font-size:11px;margin:2px}
+@media(max-width:600px){header h1{font-size:20px}.card{padding:13px}.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:1/-1}canvas{height:320px}}
+@media print{nav,.no-print,button{display:none!important}.panel{display:block!important}.card{break-inside:avoid}body{background:#fff}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>مهندس مصالح پرو</h1><p>محاسبات مصالح، متره و برآورد، هزینه‌ها و مدیریت پروژه</p></div></header>
+<header><div class="wrap"><h1>مهندس مصالح پرو</h1><p>نسخه حرفه‌ای · محاسبات مصالح، نقشه‌خوانی DXF، متره، هزینه و مدیریت پروژه</p></div></header>
 <div class="wrap">
 <nav id="tabs">
-<button class="active" data-tab="home">داشبورد</button>
-<button data-tab="calc">محاسبات مصالح</button>
-<button data-tab="metre">متره و برآورد</button>
-<button data-tab="cost">فهرست هزینه‌ها</button>
-<button data-tab="project">مدیریت پروژه</button>
-<button data-tab="buy">فهرست خرید</button><button data-tab="participation">مشارکت و ساخت</button><button data-tab="formulas">فرمول‌های مهندسی</button>
+<button class="active" data-tab="home">داشبورد</button><button data-tab="calc">محاسبات مصالح</button><button data-tab="cad">نقشه‌خوان DXF</button><button data-tab="metre">متره و برآورد</button><button data-tab="cost">فهرست هزینه‌ها</button><button data-tab="prices">بانک قیمت</button><button data-tab="inventory">انبار</button><button data-tab="project">مدیریت پروژه</button><button data-tab="buy">فهرست خرید</button><button data-tab="participation">مشارکت و ساخت</button><button data-tab="formulas">فرمول‌های مهندسی</button><button data-tab="reports">گزارش و پشتیبان</button>
 </nav>
 <main>
 <section id="home" class="panel active">
 <div class="card"><h2>خلاصه وضعیت</h2><div class="stats">
-<div class="stat">تعداد پروژه‌ها<b id="sProjects">۰</b></div><div class="stat">ردیف‌های متره<b id="sMetre">۰</b></div><div class="stat">جمع هزینه‌ها<b id="sCosts">۰</b><span class="muted">تومان</span></div><div class="stat">اقلام خرید<b id="sBuy">۰</b></div>
-</div></div>
-<div class="card"><h2>شروع سریع</h2><p>از نوار بالا بخش موردنظر را انتخاب کنید. اطلاعات ثبت‌شده روی همین دستگاه ذخیره می‌شود.</p><div class="actions"><button class="btn" onclick="showTab('calc')">شروع محاسبه</button><button class="btn gold" onclick="showTab('project')">ثبت پروژه</button></div></div>
+<div class="stat">تعداد پروژه‌ها<b id="sProjects">۰</b></div><div class="stat">ردیف‌های متره<b id="sMetre">۰</b></div><div class="stat">جمع هزینه‌ها<b id="sCosts">۰</b><span class="muted">تومان</span></div><div class="stat">اقلام خرید<b id="sBuy">۰</b></div><div class="stat">اقلام انبار<b id="sStock">۰</b></div>
+</div></div><div class="card"><h2>شروع سریع</h2><p>اطلاعات روی همین مرورگر ذخیره می‌شود. برای حفظ داده‌ها از بخش گزارش و پشتیبان، نسخه پشتیبان JSON بگیرید.</p><div class="actions"><button class="btn" onclick="showTab('calc')">شروع محاسبه</button><button class="btn gold" onclick="showTab('cad')">بارگذاری نقشه DXF</button><button class="btn light" onclick="showTab('project')">ثبت پروژه</button></div></div>
 </section>
 <section id="calc" class="panel">
-<div class="card"><h2>محاسبه‌گر مصالح</h2>
-<div class="grid"><div><label>نوع محاسبه</label><select id="calcType" onchange="renderCalcFields()"><option value="concrete">بتن</option><option value="mortar">ملات</option><option value="tile">کاشی و سرامیک</option><option value="paint">رنگ</option><option value="brick">آجر</option><option value="plaster">گچ و خاک / سفیدکاری</option><option value="drywall">کناف</option><option value="rebar">وزن میلگرد</option><option value="convert">تبدیل مترمکعب به تن</option><option value="block">بلوک و سفال</option><option value="facility">برآورد اولیه تأسیسات</option></select></div></div>
-<div id="calcFields" class="grid" style="margin-top:12px"></div>
-<div class="actions"><button class="btn gold" onclick="calculate()">محاسبه کن</button><button class="btn light" onclick="clearCalc()">پاک کردن ورودی‌ها</button></div>
-<div id="calcResult" class="result" aria-live="polite"></div>
-<p class="muted">نتایج تقریبی‌اند و پرت، شرایط اجرا و مشخصات فنی واقعی پروژه باید جداگانه بررسی شوند.</p>
-</div></section>
-<section id="metre" class="panel">
-<div class="card"><h2>متره و برآورد</h2><div class="grid">
-<div><label>شرح آیتم</label><input id="mName" placeholder="مثلاً بتن‌ریزی فونداسیون"></div>
-<div><label>مقدار</label><input id="mQty" type="number" min="0" step="any" placeholder="مثلاً 12"></div>
-<div><label>واحد</label><select id="mUnit"><option>مترمکعب</option><option>مترمربع</option><option>مترطول</option><option>عدد</option><option>کیلوگرم</option><option>دستگاه</option><option>روز</option></select></div>
-<div><label>بهای واحد (تومان)</label><input id="mPrice" type="number" min="0" step="any" placeholder="مثلاً 2500000"></div>
-</div><button class="btn gold" onclick="addMetre()">افزودن به متره</button></div>
-<div class="card"><h3>جدول متره</h3><div id="metreTable" class="tablewrap"></div><div class="stats"><div class="stat">جمع برآورد متره<b id="metreTotal">۰ تومان</b></div></div></div>
+<div class="card"><h2>محاسبه‌گر مصالح</h2><div class="grid"><div><label>نوع محاسبه</label><select id="calcType" onchange="renderCalcFields()"><option value="concrete">بتن</option><option value="mortar">ملات</option><option value="tile">کاشی و سرامیک</option><option value="paint">رنگ</option><option value="brick">آجر</option><option value="plaster">گچ و خاک / سفیدکاری</option><option value="drywall">کناف</option><option value="rebar">وزن میلگرد</option><option value="convert">تبدیل مترمکعب به تن</option><option value="block">بلوک و سفال</option><option value="facility">برآورد اولیه تأسیسات</option></select></div></div><div id="calcFields" class="grid" style="margin-top:12px"></div><div class="actions"><button class="btn gold" onclick="calculate()">محاسبه کن</button><button class="btn light" onclick="clearCalc()">پاک کردن ورودی‌ها</button></div><div id="calcResult" class="result" aria-live="polite"></div><p class="muted">نتایج تقریبی‌اند و پرت، شرایط اجرا و مشخصات فنی واقعی پروژه باید جداگانه بررسی شوند.</p></div>
 </section>
-<section id="cost" class="panel">
-<div class="card"><h2>فهرست هزینه‌ها</h2><div class="grid">
-<div><label>عنوان هزینه</label><input id="cName" placeholder="مثلاً خرید سیمان"></div>
-<div><label>دسته‌بندی</label><select id="cCategory"><option>مصالح</option><option>دستمزد</option><option>حمل‌ونقل</option><option>اجاره تجهیزات</option><option>سایر</option></select></div>
-<div><label>مبلغ (تومان)</label><input id="cAmount" type="number" min="0" step="any"></div>
-<div><label>تاریخ</label><input id="cDate" type="date"></div>
-</div><button class="btn gold" onclick="addCost()">ثبت هزینه</button></div>
-<div class="card"><h3>ریز هزینه‌ها</h3><div id="costTable" class="tablewrap"></div><div class="stats"><div class="stat">جمع کل هزینه‌ها<b id="costTotal">۰ تومان</b></div></div></div>
+<section id="cad" class="panel">
+<div class="card"><h2>نقشه‌خوان و متره از فایل DXF</h2><div class="grid"><div class="wide"><label>انتخاب فایل DXF</label><input id="dxfFile" type="file" accept=".dxf,application/dxf,text/plain"></div><div><label>واحد نقشه</label><select id="cadUnit"><option value="1">متر</option><option value="0.001">میلی‌متر</option><option value="0.01">سانتی‌متر</option><option value="0.3048">فوت</option><option value="0.0254">اینچ</option></select></div><div><label>ضریب مقیاس اضافی</label><input id="cadScale" type="number" value="1" min="0.000001" step="any"></div></div><div class="actions"><button class="btn gold" onclick="parseDXF()">خواندن و نمایش نقشه</button><button class="btn light" onclick="fitCAD()">تنظیم نمایش</button><button class="btn light" onclick="exportCADCSV()">خروجی CSV اجزا</button></div><div id="cadInfo" class="result"></div><div id="layerBox" class="grid"></div><canvas id="cadCanvas" width="1200" height="650"></canvas><div class="grid" style="margin-top:12px"><div><label>فیلتر نوع عارضه برای متره</label><select id="cadKind"><option value="all">همه انواع</option><option value="LINE">خطوط</option><option value="LWPOLYLINE">پلی‌لاین‌ها</option><option value="CIRCLE">دایره‌ها</option><option value="ARC">کمان‌ها</option></select></div><div><label>لایه موردنظر</label><select id="cadLayer"><option value="*">همه لایه‌های روشن</option></select></div><div><label>عنوان ردیف متره</label><input id="cadItemName" value="متره استخراج‌شده از نقشه"></div></div><div class="actions"><button class="btn gold" onclick="measureCAD()">محاسبه طول و مساحت انتخاب</button><button class="btn" onclick="sendCADToMetre()">افزودن نتیجه به متره</button></div><div id="cadMeasure" class="result"></div><div class="notice">این نسخه، DXF متنی و عوارض رایج LINE، LWPOLYLINE، POLYLINE، CIRCLE و ARC را می‌خواند. فایل DWG را ابتدا در نرم‌افزار CAD به DXF تبدیل کنید. اندازه‌ها به واحد انتخابی و ضریب مقیاس وابسته‌اند؛ قبل از متره نهایی، یک طول معلوم را کنترل کنید.</div></div>
 </section>
-<section id="project" class="panel">
-<div class="card"><h2>مدیریت پروژه</h2><div class="grid">
-<div><label>نام پروژه</label><input id="pName" placeholder="مثلاً ساختمان مسکونی"></div>
-<div><label>کارفرما</label><input id="pClient" placeholder="نام کارفرما"></div>
-<div><label>محل پروژه</label><input id="pPlace" placeholder="نشانی یا شهر"></div>
-<div><label>تاریخ شروع</label><input id="pStart" type="date"></div>
-<div><label>وضعیت</label><select id="pStatus"><option>در حال اجرا</option><option>برنامه‌ریزی</option><option>متوقف</option><option>تکمیل‌شده</option></select></div>
-<div><label>درصد پیشرفت</label><input id="pProgress" type="number" min="0" max="100" value="0"></div>
-</div><button class="btn gold" onclick="addProject()">ثبت پروژه</button></div>
-<div class="card"><h3>پروژه‌های ثبت‌شده</h3><div id="projectTable" class="tablewrap"></div></div>
-</section>
-<section id="buy" class="panel">
-<div class="card"><h2>فهرست خرید</h2><div class="grid">
-<div><label>نام کالا</label><input id="bName" placeholder="مثلاً میلگرد ۱۲"></div>
-<div><label>مقدار</label><input id="bQty" type="number" min="0" step="any"></div>
-<div><label>واحد</label><input id="bUnit" placeholder="کیلوگرم، عدد، کیسه..."></div>
-<div><label>برآورد قیمت (تومان)</label><input id="bPrice" type="number" min="0" step="any"></div>
-</div><button class="btn gold" onclick="addBuy()">افزودن به فهرست</button></div>
-<div class="card"><h3>اقلام موردنیاز</h3><div id="buyTable" class="tablewrap"></div><div class="stats"><div class="stat">جمع برآورد خرید<b id="buyTotal">۰ تومان</b></div></div></div>
-</section>
-<section id="participation" class="panel">
-<div class="card"><h2>محاسبه مشارکت در ساخت</h2><div class="grid">
-<div><label>ارزش آورده مالک (تومان)</label><input id="ownerValue" type="number" min="0"></div>
-<div><label>ارزش آورده سازنده (تومان)</label><input id="builderValue" type="number" min="0"></div>
-<div><label>ارزش کل پروژه پس از ساخت (تومان) - اختیاری</label><input id="projectValue" type="number" min="0"></div>
-</div><button class="btn gold" onclick="calcParticipation()">محاسبه سهم‌ها</button><div id="participationResult" class="result"></div>
-<p class="muted">این محاسبه بر مبنای نسبت ارزش آورده‌هاست و جایگزین توافق حقوقی، ارزیابی رسمی، بلاعوض، قدرالسهم عرصه و ضوابط محلی نیست.</p></div>
-<div class="card"><h2>برآورد هزینه ساخت</h2><div class="grid">
-<div><label>زیربنا (مترمربع)</label><input id="buildArea" type="number" min="0"></div>
-<div><label>هزینه ساخت هر مترمربع (تومان)</label><input id="buildRate" type="number" min="0"></div>
-<div><label>درصد هزینه پیش‌بینی/ذخیره</label><input id="buildReserve" type="number" min="0" value="10"></div>
-</div><button class="btn gold" onclick="calcBuildCost()">محاسبه هزینه ساخت</button><div id="buildResult" class="result"></div></div>
-</section>
-<section id="formulas" class="panel">
-<div class="card"><h2>فرمول‌های مهندسی و ساختمانی</h2>
-<div class="tablewrap"><table><thead><tr><th>موضوع</th><th>فرمول</th><th>کاربرد / واحد</th></tr></thead><tbody>
-<tr><td>حجم مکعب مستطیل</td><td>طول × عرض × ارتفاع</td><td>مترمکعب؛ بتن، خاکبرداری</td></tr>
-<tr><td>مساحت دیوار</td><td>طول × ارتفاع − مساحت بازشوها</td><td>مترمربع؛ دیوارچینی و اندود</td></tr>
-<tr><td>وزن میلگرد</td><td>قطر² ÷ ۱۶۲ × طول</td><td>کیلوگرم؛ قطر بر حسب میلی‌متر و طول بر حسب متر</td></tr>
-<tr><td>جرم مصالح</td><td>حجم × چگالی</td><td>کیلوگرم؛ چگالی kg/m³</td></tr>
-<tr><td>تبدیل کیلوگرم به تن</td><td>کیلوگرم ÷ ۱۰۰۰</td><td>تن متریک</td></tr>
-<tr><td>تعداد بلوک</td><td>مساحت دیوار ÷ سطح نمای یک بلوک</td><td>عدد؛ سپس پرت و بازشوها اعمال شود</td></tr>
-<tr><td>هزینه کل آیتم</td><td>مقدار × بهای واحد</td><td>تومان یا واحد پول انتخابی</td></tr>
-<tr><td>درصد پیشرفت</td><td>کار انجام‌شده ÷ کل کار × ۱۰۰</td><td>درصد</td></tr>
-<tr><td>حجم استوانه</td><td>π × شعاع² × ارتفاع</td><td>مترمکعب؛ ستون و شمع استوانه‌ای</td></tr>
-<tr><td>وزن مخصوص</td><td>وزن ÷ حجم</td><td>kg/m³ یا kN/m³ با توجه به واحد نیرو</td></tr>
-</tbody></table></div>
-<p class="muted">فرمول‌های طراحی سازه، ظرفیت باربری، آرماتورگذاری و تأسیسات باید مطابق نقشه، آیین‌نامه معتبر و نظر مهندس مسئول کنترل شوند؛ این جدول برای برآورد و یادآوری روابط پایه است.</p>
-</div></section>
-</main><footer>مهندس مصالح پرو · نسخه آزمایشی ۲ · اطلاعات فقط در حافظه همین مرورگر ذخیره می‌شود</footer>
-</div>
+<section id="metre" class="panel"><div class="card"><h2>متره و برآورد</h2><div class="grid"><div><label>شرح آیتم</label><input id="mName" placeholder="مثلاً بتن‌ریزی فونداسیون"></div><div><label>مقدار</label><input id="mQty" type="number" min="0" step="any"></div><div><label>واحد</label><select id="mUnit"><option>مترمکعب</option><option>مترمربع</option><option>مترطول</option><option>عدد</option><option>کیلوگرم</option><option>دستگاه</option><option>روز</option></select></div><div><label>بهای واحد (تومان)</label><input id="mPrice" type="number" min="0" step="any"></div></div><button class="btn gold" onclick="addMetre()">افزودن به متره</button></div><div class="card"><h3>جدول متره</h3><div id="metreTable" class="tablewrap"></div><div class="stats"><div class="stat">جمع برآورد متره<b id="metreTotal">۰ تومان</b></div></div></div></section>
+<section id="cost" class="panel"><div class="card"><h2>فهرست هزینه‌ها</h2><div class="grid"><div><label>عنوان هزینه</label><input id="cName"></div><div><label>دسته‌بندی</label><select id="cCategory"><option>مصالح</option><option>دستمزد</option><option>حمل‌ونقل</option><option>اجاره تجهیزات</option><option>سایر</option></select></div><div><label>مبلغ (تومان)</label><input id="cAmount" type="number" min="0"></div><div><label>تاریخ</label><input id="cDate" type="date"></div></div><button class="btn gold" onclick="addCost()">ثبت هزینه</button></div><div class="card"><h3>ریز هزینه‌ها</h3><div id="costTable" class="tablewrap"></div><div class="stats"><div class="stat">جمع کل هزینه‌ها<b id="costTotal">۰ تومان</b></div></div></div></section>
+<section id="prices" class="panel"><div class="card"><h2>بانک قیمت مصالح ایران</h2><div class="grid"><div><label>نام کالا</label><input id="prName" placeholder="مثلاً سیمان تیپ ۲"></div><div><label>واحد</label><input id="prUnit" placeholder="کیسه، تن، مترمکعب..."></div><div><label>قیمت (تومان)</label><input id="prValue" type="number" min="0"></div><div><label>تاریخ به‌روزرسانی</label><input id="prDate" type="date"></div><div><label>فروشنده / منبع قیمت</label><input id="prSource" placeholder="نام فروشگاه یا استعلام"></div></div><button class="btn gold" onclick="addPrice()">ثبت / به‌روزرسانی قیمت</button><p class="muted">قیمت‌ها به‌صورت دستی و با ذکر منبع ثبت می‌شوند؛ قیمت روز خودکار نیست و بدون استعلام معتبر، عددی به‌عنوان قیمت بازار نمایش داده نمی‌شود.</p></div><div class="card"><h3>قیمت‌های ثبت‌شده</h3><div id="priceTable" class="tablewrap"></div></div></section>
+<section id="inventory" class="panel"><div class="card"><h2>مدیریت انبار مصالح</h2><div class="grid"><div><label>نام کالا</label><input id="iName"></div><div><label>واحد</label><input id="iUnit" placeholder="کیسه، عدد، کیلوگرم..."></div><div><label>موجودی فعلی</label><input id="iQty" type="number" step="any"></div><div><label>حد هشدار موجودی</label><input id="iMin" type="number" step="any" value="0"></div></div><button class="btn gold" onclick="saveStock()">ثبت / ویرایش قلم انبار</button></div><div class="card"><h3>ورود و خروج مصالح</h3><div class="grid"><div><label>کالا</label><select id="moveItem"></select></div><div><label>نوع عملیات</label><select id="moveType"><option value="in">ورود</option><option value="out">خروج</option></select></div><div><label>مقدار</label><input id="moveQty" type="number" min="0" step="any"></div><div><label>شرح</label><input id="moveNote"></div></div><button class="btn gold" onclick="moveStock()">ثبت گردش انبار</button><div id="stockMoveResult" class="result"></div></div><div class="card"><h3>موجودی انبار</h3><div id="inventoryTable" class="tablewrap"></div></div></section>
+<section id="project" class="panel"><div class="card"><h2>مدیریت پروژه</h2><div class="grid"><div><label>نام پروژه</label><input id="pName"></div><div><label>کارفرما</label><input id="pClient"></div><div><label>محل پروژه</label><input id="pPlace"></div><div><label>تاریخ شروع</label><input id="pStart" type="date"></div><div><label>وضعیت</label><select id="pStatus"><option>در حال اجرا</option><option>برنامه‌ریزی</option><option>متوقف</option><option>تکمیل‌شده</option></select></div><div><label>درصد پیشرفت</label><input id="pProgress" type="number" min="0" max="100" value="0"></div></div><button class="btn gold" onclick="addProject()">ثبت پروژه</button></div><div class="card"><h3>پروژه‌های ثبت‌شده</h3><div id="projectTable" class="tablewrap"></div></div></section>
+<section id="buy" class="panel"><div class="card"><h2>فهرست خرید</h2><div class="grid"><div><label>نام کالا</label><input id="bName"></div><div><label>مقدار</label><input id="bQty" type="number" min="0" step="any"></div><div><label>واحد</label><input id="bUnit"></div><div><label>برآورد قیمت واحد (تومان)</label><input id="bPrice" type="number" min="0" step="any"></div></div><button class="btn gold" onclick="addBuy()">افزودن به فهرست</button></div><div class="card"><h3>اقلام موردنیاز</h3><div id="buyTable" class="tablewrap"></div><div class="stats"><div class="stat">جمع برآورد خرید<b id="buyTotal">۰ تومان</b></div></div></div></section>
+<section id="participation" class="panel"><div class="card"><h2>محاسبه مشارکت در ساخت</h2><div class="grid"><div><label>ارزش آورده مالک (تومان)</label><input id="ownerValue" type="number" min="0"></div><div><label>ارزش آورده سازنده (تومان)</label><input id="builderValue" type="number" min="0"></div><div><label>ارزش کل پروژه پس از ساخت (تومان)</label><input id="projectValue" type="number" min="0"></div></div><button class="btn gold" onclick="calcParticipation()">محاسبه سهم‌ها</button><div id="participationResult" class="result"></div></div><div class="card"><h2>برآورد هزینه ساخت</h2><div class="grid"><div><label>زیربنا (مترمربع)</label><input id="buildArea" type="number" min="0"></div><div><label>هزینه ساخت هر مترمربع (تومان)</label><input id="buildRate" type="number" min="0"></div><div><label>درصد ذخیره</label><input id="buildReserve" type="number" min="0" value="10"></div></div><button class="btn gold" onclick="calcBuildCost()">محاسبه هزینه ساخت</button><div id="buildResult" class="result"></div></div></section>
+<section id="formulas" class="panel"><div class="card"><h2>فرمول‌های مهندسی و ساختمانی</h2><div class="tablewrap"><table><thead><tr><th>موضوع</th><th>فرمول</th><th>کاربرد / واحد</th></tr></thead><tbody><tr><td>حجم مکعب مستطیل</td><td>طول × عرض × ارتفاع</td><td>مترمکعب</td></tr><tr><td>مساحت دیوار</td><td>طول × ارتفاع − بازشوها</td><td>مترمربع</td></tr><tr><td>وزن میلگرد</td><td>قطر² ÷ ۱۶۲ × طول</td><td>کیلوگرم</td></tr><tr><td>جرم مصالح</td><td>حجم × چگالی</td><td>کیلوگرم</td></tr><tr><td>هزینه آیتم</td><td>مقدار × بهای واحد</td><td>تومان</td></tr><tr><td>حجم استوانه</td><td>π × شعاع² × ارتفاع</td><td>مترمکعب</td></tr><tr><td>تعداد بلوک</td><td>مساحت دیوار ÷ سطح نمای بلوک</td><td>عدد</td></tr></tbody></table></div><p class="muted">این ابزار برای برآورد است و جایگزین نقشه اجرایی، مشخصات فنی و کنترل مهندس مسئول نیست.</p></div></section>
+<section id="reports" class="panel"><div class="card"><h2>گزارش، چاپ و پشتیبان‌گیری</h2><p>گزارش را می‌توانید با گزینه چاپ مرورگر به PDF تبدیل کنید.</p><div class="actions"><button class="btn gold" onclick="window.print()">چاپ / ذخیره PDF</button><button class="btn" onclick="backupData()">دریافت پشتیبان JSON</button><button class="btn light" onclick="$('restoreFile').click()">بازیابی پشتیبان</button><input id="restoreFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreData(event)"></div><div class="notice">اطلاعات در حافظه محلی همین مرورگر ذخیره می‌شود. پاک‌کردن داده‌های سایت یا تغییر مرورگر ممکن است اطلاعات را حذف کند؛ مرتب پشتیبان بگیرید.</div></div></section>
+</main><footer>مهندس مصالح پرو · نسخه حرفه‌ای · قیمت‌ها به تومان و قابل ورود توسط کاربر</footer></div>
 <script>
 'use strict';
-const $=id=>document.getElementById(id);
-const fmt=n=>Number(n||0).toLocaleString('fa-IR',{maximumFractionDigits:2});
-const money=n=>fmt(n)+' تومان';
-const read=(key)=>{try{return JSON.parse(localStorage.getItem('mmp_'+key)||'[]')}catch(e){return []}};
-const save=(key,data)=>{try{localStorage.setItem('mmp_'+key,JSON.stringify(data))}catch(e){alert('ذخیره‌سازی در دستگاه انجام نشد. فضای خالی مرورگر را بررسی کنید.')}};
-let metres=read('metres'),costs=read('costs'),projects=read('projects'),buys=read('buys');
-function showTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString('fa-IR',{maximumFractionDigits:2}),money=n=>fmt(n)+' تومان';
+const keys=['metres','costs','projects','buys','prices','stocks','moves'];
+const read=k=>{try{return JSON.parse(localStorage.getItem('mmp_'+k)||'[]')}catch(e){return []}},save=(k,v)=>{try{localStorage.setItem('mmp_'+k,JSON.stringify(v))}catch(e){alert('ذخیره‌سازی انجام نشد؛ فضای مرورگر را بررسی کنید.')}};
+let data={};keys.forEach(k=>data[k]=read(k));let {metres,costs,projects,buys,prices,stocks,moves}=data;
+function persist(k){save(k,data[k])}
+function showTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='cad')drawCAD()}
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-const fields={
-concrete:[['length','طول (متر)','number','0.1'],['width','عرض (متر)','number','0.1'],['height','ارتفاع/ضخامت (متر)','number','0.1']],
-mortar:[['area','مساحت (مترمربع)','number','1'],['thick','ضخامت ملات (سانتی‌متر)','number','2']],
-tile:[['area','مساحت (مترمربع)','number','20'],['waste','درصد پرت','number','10']],
-paint:[['area','مساحت قابل رنگ (مترمربع)','number','50'],['coverage','پوشش هر لیتر در هر دست (مترمربع)','number','10'],['coats','تعداد دست','number','2']],
-brick:[['length','طول دیوار (متر)','number','5'],['height','ارتفاع دیوار (متر)','number','3'],['brickArea','سطح نمای هر آجر (مترمربع)','number','0.2'],['waste','درصد پرت','number','5']],
-plaster:[['area','سطح کار (مترمربع)','number','100'],['thick','ضخامت اجرا (سانتی‌متر)','number','2'],['waste','درصد پرت','number','10']],
-drywall:[['area','مساحت سطح کناف (مترمربع)','number','50'],['boardArea','مساحت هر پنل (مترمربع)','number','2.88'],['waste','درصد پرت','number','10']],
-rebar:[['diameter','قطر میلگرد (میلی‌متر)','number','16'],['length','طول کل میلگرد (متر)','number','100']],
-convert:[['volume','حجم (مترمکعب)','number','1'],['density','چگالی (کیلوگرم بر مترمکعب)','number','2400']],
-block:[['length','طول دیوار (متر)','number','10'],['height','ارتفاع دیوار (متر)','number','3'],['unitArea','سطح نمای هر بلوک/سفال (مترمربع)','number','0.08'],['waste','درصد پرت','number','5']],
-facility:[['area','زیربنا (مترمربع)','number','100'],['pipeRate','متر لوله به ازای هر مترمربع','number','1.5'],['wireRate','متر سیم به ازای هر مترمربع','number','8']]
-};
-function renderCalcFields(){const t=$('calcType').value;$('calcFields').innerHTML=fields[t].map(f=>`<div><label>${f[1]}</label><input id="f_${f[0]}" type="number" min="0" step="any" placeholder="${f[3]}"></div>`).join('');$('calcResult').classList.remove('show');}
-function val(k){return Number($('f_'+k).value)}
-function calculate(){const t=$('calcType').value;let out='';
-if(t==='concrete'){let v=val('length')*val('width')*val('height');if(!v||!Number.isFinite(v)){alert('لطفاً همه ابعاد را با عدد بزرگ‌تر از صفر وارد کنید.');return}out=`حجم بتن موردنیاز: <strong>${fmt(v)} مترمکعب</strong><br>با ۵٪ پرت: <strong>${fmt(v*1.05)} مترمکعب</strong>`;}
-if(t==='mortar'){let v=val('area')*val('thick')/100;if(!v){alert('مساحت و ضخامت را وارد کنید.');return}out=`حجم ملات: <strong>${fmt(v)} مترمکعب</strong><br>با ۱۰٪ پرت: <strong>${fmt(v*1.1)} مترمکعب</strong>`;}
-if(t==='tile'){let v=val('area');let w=val('waste');if(!v){alert('مساحت را وارد کنید.');return}out=`مقدار کاشی با احتساب ${fmt(w)}٪ پرت: <strong>${fmt(v*(1+w/100))} مترمربع</strong>`;}
-if(t==='paint'){let a=val('area'),c=val('coverage'),n=val('coats');if(!a||!c||!n){alert('مساحت، پوشش و تعداد دست را وارد کنید.');return}out=`رنگ موردنیاز: <strong>${fmt(a*n/c)} لیتر</strong>`;}
-if(t==='brick'){let a=val('length')*val('height'),b=val('brickArea'),w=val('waste');if(!a||!b){alert('ابعاد دیوار و سطح آجر را وارد کنید.');return}out=`تعداد تقریبی آجر: <strong>${fmt(Math.ceil(a/b*(1+w/100)))} عدد</strong>`;}
-if(t==='plaster'){let a=val('area'),th=val('thick'),w=val('waste');if(!a||!th){alert('سطح و ضخامت را وارد کنید.');return}let v=a*th/100;out=`حجم تقریبی ملات گچ: <strong>${fmt(v*(1+w/100))} مترمکعب</strong><br>سطح قابل اجرا: ${fmt(a)} مترمربع<br><span class="muted">مقدار دقیق گچ و خاک به نسبت اختلاط و نوع زیرکار وابسته است.</span>`;}
-if(t==='drywall'){let a=val('area'),b=val('boardArea'),w=val('waste');if(!a||!b){alert('مساحت و ابعاد پنل را وارد کنید.');return}out=`تعداد تقریبی پنل کناف: <strong>${fmt(Math.ceil(a/b*(1+w/100)))} عدد</strong><br>سطح با پرت: ${fmt(a*(1+w/100))} مترمربع<br><span class="muted">پروفیل، پیچ، نوار و بتونه بر اساس نوع سقف/دیوار و فاصله سازه باید جداگانه طراحی شود.</span>`;}
-if(t==='rebar'){let d=val('diameter'),l=val('length');if(!d||!l){alert('قطر و طول میلگرد را وارد کنید.');return}let kg=d*d/162*l;out=`وزن تقریبی میلگرد: <strong>${fmt(kg)} کیلوگرم</strong><br>معادل: ${fmt(kg/1000)} تن<br><span class="muted">فرمول تقریبی وزن واحد طول: قطر² ÷ ۱۶۲ (کیلوگرم بر متر).</span>`;}
-if(t==='convert'){let v=val('volume'),d=val('density');if(!v||!d){alert('حجم و چگالی را وارد کنید.');return}let kg=v*d;out=`جرم تقریبی: <strong>${fmt(kg/1000)} تن</strong><br>معادل: ${fmt(kg)} کیلوگرم<br><span class="muted">چگالی را از مشخصات فنی همان مصالح وارد کنید؛ چگالی مصالح مختلف یکسان نیست.</span>`;}
-if(t==='block'){let a=val('length')*val('height'),b=val('unitArea'),w=val('waste');if(!a||!b){alert('ابعاد دیوار و سطح نمای واحد را وارد کنید.');return}out=`تعداد تقریبی بلوک/سفال: <strong>${fmt(Math.ceil(a/b*(1+w/100)))} عدد</strong><br>مساحت دیوار: ${fmt(a)} مترمربع<br><span class="muted">ابعاد واقعی بلوک، بند ملات، بازشوها و پرت اجرا را لحاظ کنید.</span>`;}
-if(t==='facility'){let a=val('area'),pr=val('pipeRate'),wr=val('wireRate');if(!a||!pr||!wr){alert('زیربنا و ضرایب مصرف را وارد کنید.');return}out=`لوله‌کشی تخمینی: <strong>${fmt(a*pr)} متر</strong><br>سیم‌کشی تخمینی: <strong>${fmt(a*wr)} متر</strong><br><span class="muted">این فقط برآورد سرانگشتی است؛ نقشه‌های مکانیکی و برقی و ضوابط اجرا ملاک نهایی‌اند.</span>`;}
-$('calcResult').innerHTML=out;$('calcResult').classList.add('show');}
-function clearCalc(){renderCalcFields();}
-function table(rows,headers,render,key){if(!rows.length)return '<div class="empty">هنوز موردی ثبت نشده است.</div>';return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}<th>عملیات</th></tr></thead><tbody>${rows.map((r,i)=>`<tr>${render(r,i)}<td class="item-actions"><button class="btn danger" onclick="removeItem('${key}',${i})">حذف</button></td></tr>`).join('')}</tbody></table>`}
-function removeItem(key,i){if(!confirm('این مورد حذف شود؟'))return;({metres,costs,projects,buys}[key].splice(i,1));save(key,({metres,costs,projects,buys}[key]));refresh();}
-function addMetre(){let name=$('mName').value.trim(),q=+$('mQty').value,p=+$('mPrice').value;if(!name||q<=0||p<0){alert('شرح، مقدار و بهای واحد را درست وارد کنید.');return}metres.push({name,q,unit:$('mUnit').value,p});save('metres',metres);['mName','mQty','mPrice'].forEach(x=>$(x).value='');refresh();}
-function addCost(){let name=$('cName').value.trim(),amount=+$('cAmount').value;if(!name||amount<=0){alert('عنوان و مبلغ هزینه را وارد کنید.');return}costs.push({name,cat:$('cCategory').value,amount,date:$('cDate').value});save('costs',costs);['cName','cAmount','cDate'].forEach(x=>$(x).value='');refresh();}
-function addProject(){let name=$('pName').value.trim();if(!name){alert('نام پروژه را وارد کنید.');return}let progress=Math.max(0,Math.min(100,+$('pProgress').value||0));projects.push({name,client:$('pClient').value,place:$('pPlace').value,start:$('pStart').value,status:$('pStatus').value,progress});save('projects',projects);['pName','pClient','pPlace','pStart'].forEach(x=>$(x).value='');$('pProgress').value=0;refresh();}
-function addBuy(){let name=$('bName').value.trim(),q=+$('bQty').value,p=+$('bPrice').value;if(!name||q<=0||p<0){alert('نام کالا، مقدار و قیمت را وارد کنید.');return}buys.push({name,q,unit:$('bUnit').value||'عدد',p});save('buys',buys);['bName','bQty','bUnit','bPrice'].forEach(x=>$(x).value='');refresh();}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const fields={concrete:[['length','طول (متر)','0.1'],['width','عرض (متر)','0.1'],['height','ارتفاع/ضخامت (متر)','0.1']],mortar:[['area','مساحت (مترمربع)','1'],['thick','ضخامت ملات (سانتی‌متر)','2']],tile:[['area','مساحت (مترمربع)','20'],['waste','درصد پرت','10']],paint:[['area','مساحت قابل رنگ','50'],['coverage','پوشش هر لیتر در هر دست','10'],['coats','تعداد دست','2']],brick:[['length','طول دیوار','5'],['height','ارتفاع دیوار','3'],['brickArea','سطح نمای آجر (مترمربع)','0.2'],['waste','درصد پرت','5']],plaster:[['area','سطح کار','100'],['thick','ضخامت (سانتی‌متر)','2'],['waste','درصد پرت','10']],drywall:[['area','مساحت کناف','50'],['boardArea','مساحت پنل','2.88'],['waste','درصد پرت','10']],rebar:[['diameter','قطر میلگرد (میلی‌متر)','16'],['length','طول کل (متر)','100']],convert:[['volume','حجم (مترمکعب)','1'],['density','چگالی (kg/m³)','2400']],block:[['length','طول دیوار','10'],['height','ارتفاع دیوار','3'],['unitArea','سطح نمای بلوک','0.08'],['waste','درصد پرت','5']],facility:[['area','زیربنا','100'],['pipeRate','متر لوله به ازای مترمربع','1.5'],['wireRate','متر سیم به ازای مترمربع','8']]};
+function renderCalcFields(){let t=$('calcType').value;$('calcFields').innerHTML=fields[t].map(f=>`<div><label>${f[1]}</label><input id="f_${f[0]}" type="number" min="0" step="any" placeholder="${f[2]}"></div>`).join('');$('calcResult').classList.remove('show')}
+function v(k){return Number($('f_'+k).value)}
+function calculate(){let t=$('calcType').value,o='';if(t==='concrete'){let n=v('length')*v('width')*v('height');o=`حجم بتن: <strong>${fmt(n)} مترمکعب</strong><br>با ۵٪ پرت: ${fmt(n*1.05)} مترمکعب`}if(t==='mortar'){let n=v('area')*v('thick')/100;o=`حجم ملات با ۱۰٪ پرت: <strong>${fmt(n*1.1)} مترمکعب</strong>`}if(t==='tile')o=`کاشی با پرت: <strong>${fmt(v('area')*(1+v('waste')/100))} مترمربع</strong>`;if(t==='paint')o=`رنگ موردنیاز: <strong>${fmt(v('area')*v('coats')/v('coverage'))} لیتر</strong>`;if(t==='brick')o=`تعداد آجر با پرت: <strong>${Math.ceil(v('length')*v('height')/v('brickArea')*(1+v('waste')/100))} عدد</strong>`;if(t==='plaster')o=`حجم تقریبی اندود: <strong>${fmt(v('area')*v('thick')/100*(1+v('waste')/100))} مترمکعب</strong>`;if(t==='drywall')o=`تعداد پنل: <strong>${Math.ceil(v('area')/v('boardArea')*(1+v('waste')/100))} عدد</strong>`;if(t==='rebar'){let n=v('diameter')**2/162*v('length');o=`وزن میلگرد: <strong>${fmt(n)} کیلوگرم</strong> · ${fmt(n/1000)} تن`}if(t==='convert')o=`جرم: <strong>${fmt(v('volume')*v('density')/1000)} تن</strong>`;if(t==='block')o=`تعداد بلوک: <strong>${Math.ceil(v('length')*v('height')/v('unitArea')*(1+v('waste')/100))} عدد</strong>`;if(t==='facility')o=`لوله: <strong>${fmt(v('area')*v('pipeRate'))} متر</strong> · سیم: <strong>${fmt(v('area')*v('wireRate'))} متر</strong>`;if(!o||/NaN|Infinity/.test(o)){alert('مقادیر ورودی را کنترل کنید.');return}$('calcResult').innerHTML=o;$('calcResult').classList.add('show')}
+function clearCalc(){renderCalcFields()}
+function table(rows,heads,render,key){if(!rows.length)return '<div class="empty">هنوز موردی ثبت نشده است.</div>';return `<table><thead><tr>${heads.map(x=>`<th>${x}</th>`).join('')}<th>عملیات</th></tr></thead><tbody>${rows.map((r,i)=>`<tr>${render(r)}<td class="item-actions"><button class="btn danger" onclick="del('${key}',${i})">حذف</button></td></tr>`).join('')}</tbody></table>`}
+function del(k,i){if(!confirm('این مورد حذف شود؟'))return;data[k].splice(i,1);persist(k);refresh()}
+function addMetre(){let name=$('mName').value.trim(),q=+$('mQty').value,p=+$('mPrice').value;if(!name||q<=0||p<0)return alert('شرح، مقدار و قیمت را درست وارد کنید.');metres.push({name,q,unit:$('mUnit').value,p});persist('metres');$('mName').value=$('mQty').value=$('mPrice').value='';refresh()}
+function addCost(){let name=$('cName').value.trim(),amount=+$('cAmount').value;if(!name||amount<=0)return alert('عنوان و مبلغ را وارد کنید.');costs.push({name,cat:$('cCategory').value,amount,date:$('cDate').value});persist('costs');refresh()}
+function addProject(){let name=$('pName').value.trim();if(!name)return alert('نام پروژه را وارد کنید.');projects.push({name,client:$('pClient').value,place:$('pPlace').value,start:$('pStart').value,status:$('pStatus').value,progress:Math.min(100,Math.max(0,+$('pProgress').value||0))});persist('projects');refresh()}
+function addBuy(){let name=$('bName').value.trim(),q=+$('bQty').value,p=+$('bPrice').value;if(!name||q<=0||p<0)return alert('نام، مقدار و قیمت را وارد کنید.');buys.push({name,q,unit:$('bUnit').value||'عدد',p});persist('buys');refresh()}
+function addPrice(){let name=$('prName').value.trim(),unit=$('prUnit').value.trim(),price=+$('prValue').value;if(!name||!unit||price<=0)return alert('نام، واحد و قیمت معتبر وارد کنید.');let old=prices.findIndex(x=>x.name.toLowerCase()===name.toLowerCase()&&x.unit===unit);let rec={name,unit,price,date:$('prDate').value||new Date().toISOString().slice(0,10),source:$('prSource').value};if(old>=0)prices[old]=rec;else prices.push(rec);persist('prices');refresh()}
+function saveStock(){let name=$('iName').value.trim(),unit=$('iUnit').value.trim(),qty=+$('iQty').value,min=+$('iMin').value;if(!name||!unit||qty<0)return alert('نام، واحد و موجودی معتبر وارد کنید.');let idx=stocks.findIndex(x=>x.name.toLowerCase()===name.toLowerCase());let rec={name,unit,qty,min};if(idx>=0)stocks[idx]=rec;else stocks.push(rec);persist('stocks');refresh()}
+function moveStock(){let idx=+$('moveItem').value,q=+$('moveQty').value;if(!Number.isInteger(idx)||!stocks[idx]||q<=0)return alert('کالا و مقدار معتبر انتخاب کنید.');let s=stocks[idx];if($('moveType').value==='out'&&q>s.qty)return alert('موجودی انبار کافی نیست.');s.qty+=$('moveType').value==='in'?q:-q;moves.push({name:s.name,type:$('moveType').value,qty:q,note:$('moveNote').value,date:new Date().toISOString()});persist('stocks');persist('moves');$('stockMoveResult').innerHTML=`گردش انبار ثبت شد. موجودی جدید ${esc(s.name)}: <strong>${fmt(s.qty)} ${esc(s.unit)}</strong>`;$('stockMoveResult').classList.add('show');refresh()}
 function refresh(){
-let mr=table(metres,['شرح','مقدار','واحد','بهای واحد','جمع'],(r)=>`<td>${esc(r.name)}</td><td>${fmt(r.q)}</td><td>${esc(r.unit)}</td><td>${money(r.p)}</td><td>${money(r.q*r.p)}</td>`, 'metres');$('metreTable').innerHTML=mr;
-let mt=metres.reduce((s,r)=>s+r.q*r.p,0);$('metreTotal').textContent=money(mt);
-$('costTable').innerHTML=table(costs,['عنوان','دسته','تاریخ','مبلغ'],r=>`<td>${esc(r.name)}</td><td>${esc(r.cat)}</td><td>${esc(r.date||'—')}</td><td>${money(r.amount)}</td>`);
-let ct=costs.reduce((s,r)=>s+r.amount,0);$('costTotal').textContent=money(ct);
-$('projectTable').innerHTML=table(projects,['پروژه','کارفرما','محل','وضعیت','پیشرفت'],r=>`<td>${esc(r.name)}</td><td>${esc(r.client||'—')}</td><td>${esc(r.place||'—')}</td><td>${esc(r.status)}</td><td>${fmt(r.progress)}٪</td>`);
-$('buyTable').innerHTML=table(buys,['کالا','مقدار','واحد','قیمت واحد','جمع'],r=>`<td>${esc(r.name)}</td><td>${fmt(r.q)}</td><td>${esc(r.unit)}</td><td>${money(r.p)}</td><td>${money(r.q*r.p)}</td>`);
-$('buyTotal').textContent=money(buys.reduce((s,r)=>s+r.q*r.p,0));
-$('sProjects').textContent=fmt(projects.length);$('sMetre').textContent=fmt(metres.length);$('sCosts').textContent=fmt(ct);$('sBuy').textContent=fmt(buys.length);
+$('metreTable').innerHTML=table(metres,['شرح','مقدار','واحد','بهای واحد','جمع'],r=>`<td>${esc(r.name)}</td><td>${fmt(r.q)}</td><td>${esc(r.unit)}</td><td>${money(r.p)}</td><td>${money(r.q*r.p)}</td>`,'metres');let mt=metres.reduce((s,r)=>s+r.q*r.p,0);$('metreTotal').textContent=money(mt);
+$('costTable').innerHTML=table(costs,['عنوان','دسته','تاریخ','مبلغ'],r=>`<td>${esc(r.name)}</td><td>${esc(r.cat)}</td><td>${esc(r.date||'—')}</td><td>${money(r.amount)}</td>`,'costs');let ct=costs.reduce((s,r)=>s+r.amount,0);$('costTotal').textContent=money(ct);
+$('projectTable').innerHTML=table(projects,['پروژه','کارفرما','محل','وضعیت','پیشرفت'],r=>`<td>${esc(r.name)}</td><td>${esc(r.client)}</td><td>${esc(r.place)}</td><td>${esc(r.status)}</td><td>${fmt(r.progress)}٪</td>`,'projects');
+$('buyTable').innerHTML=table(buys,['کالا','مقدار','واحد','قیمت واحد','جمع'],r=>`<td>${esc(r.name)}</td><td>${fmt(r.q)}</td><td>${esc(r.unit)}</td><td>${money(r.p)}</td><td>${money(r.q*r.p)}</td>`,'buys');$('buyTotal').textContent=money(buys.reduce((s,r)=>s+r.q*r.p,0));
+$('priceTable').innerHTML=table(prices,['کالا','واحد','قیمت','تاریخ','منبع'],r=>`<td>${esc(r.name)}</td><td>${esc(r.unit)}</td><td>${money(r.price)}</td><td>${esc(r.date)}</td><td>${esc(r.source||'ثبت دستی')}</td>`,'prices');
+$('inventoryTable').innerHTML=table(stocks,['کالا','واحد','موجودی','حد هشدار','وضعیت'],r=>`<td>${esc(r.name)}</td><td>${esc(r.unit)}</td><td>${fmt(r.qty)}</td><td>${fmt(r.min)}</td><td>${r.qty<=r.min?'<span style="color:#c44949">نیاز به تأمین</span>':'موجودی کافی'}</td>`,'stocks');
+$('moveItem').innerHTML=stocks.length?stocks.map((s,i)=>`<option value="${i}">${esc(s.name)} (${fmt(s.qty)} ${esc(s.unit)})</option>`).join(''):'<option value="">ابتدا کالا ثبت کنید</option>';
+$('sProjects').textContent=fmt(projects.length);$('sMetre').textContent=fmt(metres.length);$('sCosts').textContent=fmt(ct);$('sBuy').textContent=fmt(buys.length);$('sStock').textContent=fmt(stocks.length);
 }
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function calcParticipation(){let o=+$('ownerValue').value,b=+$('builderValue').value,v=+$('projectValue').value;if(o<=0||b<=0){alert('ارزش هر دو آورده را وارد کنید.');return}let sum=o+b,op=o/sum*100,bp=b/sum*100;let text=`سهم مالک: <strong>${fmt(op)}٪</strong><br>سهم سازنده: <strong>${fmt(bp)}٪</strong>`;if(v>0)text+=`<br>ارزش سهم مالک: ${money(v*op/100)}<br>ارزش سهم سازنده: ${money(v*bp/100)}`;$('participationResult').innerHTML=text;$('participationResult').classList.add('show');}
-function calcBuildCost(){let a=+$('buildArea').value,r=+$('buildRate').value,w=+$('buildReserve').value;if(a<=0||r<=0){alert('زیربنا و هزینه هر مترمربع را وارد کنید.');return}let base=a*r,total=base*(1+w/100);$('buildResult').innerHTML=`هزینه پایه: ${money(base)}<br>ذخیره پیش‌بینی: ${money(total-base)}<br>هزینه کل با ذخیره: <strong>${money(total)}</strong>`;$('buildResult').classList.add('show');}
+function calcParticipation(){let o=+$('ownerValue').value,b=+$('builderValue').value,z=+$('projectValue').value;if(o<=0||b<=0)return alert('هر دو آورده را وارد کنید.');let sum=o+b,op=o/sum*100,bp=b/sum*100;$('participationResult').innerHTML=`سهم مالک: <strong>${fmt(op)}٪</strong><br>سهم سازنده: <strong>${fmt(bp)}٪</strong>${z>0?`<br>ارزش سهم مالک: ${money(z*op/100)}<br>ارزش سهم سازنده: ${money(z*bp/100)}`:''}`;$('participationResult').classList.add('show')}
+function calcBuildCost(){let a=+$('buildArea').value,r=+$('buildRate').value,w=+$('buildReserve').value;if(a<=0||r<=0)return alert('زیربنا و نرخ را وارد کنید.');let b=a*r,t=b*(1+w/100);$('buildResult').innerHTML=`هزینه پایه: ${money(b)}<br>ذخیره: ${money(t-b)}<br>هزینه کل: <strong>${money(t)}</strong>`;$('buildResult').classList.add('show')}
+/* DXF lightweight ASCII parser */
+let cadEntities=[],cadLayers={},cadBounds=null,cadMeasureResult=null;
+function pairs(text){let a=text.replace(/\r/g,'').split('\n'),p=[];for(let i=0;i+1<a.length;i+=2)p.push([a[i].trim(),a[i+1].trim()]);return p}
+function parseDXF(){let f=$('dxfFile').files[0];if(!f)return alert('ابتدا فایل DXF را انتخاب کنید.');let reader=new FileReader();reader.onload=()=>{try{cadEntities=parseDXFText(reader.result);cadLayers={};cadEntities.forEach(e=>cadLayers[e.layer]=true);buildLayers();buildLayerSelect();fitCAD();let counts={};cadEntities.forEach(e=>counts[e.type]=(counts[e.type]||0)+1);$('cadInfo').innerHTML=`تعداد عوارض خوانده‌شده: <strong>${fmt(cadEntities.length)}</strong><br>${Object.entries(counts).map(x=>`${x[0]}: ${fmt(x[1])}`).join(' · ')}<br>لایه‌ها: ${fmt(Object.keys(cadLayers).length)}`;$('cadInfo').classList.add('show')}catch(err){alert('خطا در خواندن DXF: '+err.message)}};reader.readAsText(f)}
+function parseDXFText(text){
+ const p=pairs(text);let section='',records=[],rec=null;
+ for(const [code,val] of p){if(code==='0'&&val==='SECTION'){section='';rec={type:'SECTION'};continue}if(rec&&rec.type==='SECTION'&&code==='2'){section=val;rec=null;continue}if(code==='0'&&val==='ENDSEC'){if(rec)records.push(rec);rec=null;section='';continue}if(section!=='ENTITIES')continue;if(code==='0'){if(rec)records.push(rec);rec={type:val,items:[]};}else if(rec)rec.items.push([code,val]);}
+ if(rec&&section==='ENTITIES')records.push(rec);
+ const out=[];let poly=null;
+ const get=(items,c)=>items.filter(x=>x[0]===String(c)).map(x=>x[1]);
+ for(let i=0;i<records.length;i++){const r=records[i],g=r.items||[],layer=get(g,8)[0]||'0';
+  if(r.type==='POLYLINE'){poly={type:'POLYLINE',layer,points:[],closed:((+(get(g,70)[0]||0))&1)!==0};for(let j=i+1;j<records.length&&records[j].type!=='SEQEND';j++){if(records[j].type==='VERTEX'){let a=records[j].items||[];poly.points.push({x:+(get(a,10)[0]||0),y:+(get(a,20)[0]||0)});i=j;}}if(poly.points.length)out.push(poly);continue;}
+  if(r.type==='LINE')out.push({type:'LINE',layer,x:+(get(g,10)[0]||0),y:+(get(g,20)[0]||0),x2:+(get(g,11)[0]||0),y2:+(get(g,21)[0]||0)});
+  if(r.type==='CIRCLE'||r.type==='ARC')out.push({type:r.type,layer,x:+(get(g,10)[0]||0),y:+(get(g,20)[0]||0),r:+(get(g,40)[0]||0),start:+(get(g,50)[0]||0),end:+(get(g,51)[0]||0)});
+  if(r.type==='LWPOLYLINE'){let xs=get(g,10),ys=get(g,20),points=[];for(let j=0;j<Math.min(xs.length,ys.length);j++)points.push({x:+xs[j],y:+ys[j]});if(points.length)out.push({type:r.type,layer,points,closed:((+(get(g,70)[0]||0))&1)!==0});}
+ }
+ return out;
+}
+function entityPoints(e){if(e.type==='LINE')return[{x:e.x,y:e.y},{x:e.x2,y:e.y2}];if(e.points)return e.points;return[]}
+function buildLayers(){let box=$('layerBox');box.innerHTML=Object.keys(cadLayers).sort().map((l,i)=>`<label class="badge"><input type="checkbox" style="width:auto" checked onchange="cadLayers[${JSON.stringify(l)}]=this.checked;drawCAD()"> ${esc(l)}</label>`).join('')}
+function buildLayerSelect(){$('cadLayer').innerHTML='<option value="*">همه لایه‌های روشن</option>'+Object.keys(cadLayers).sort().map(l=>`<option value="${esc(l)}">${esc(l)}</option>`).join('')}
+function visibleEntities(){let layer=$('cadLayer')?.value||'*';return cadEntities.filter(e=>cadLayers[e.layer]!==false&&(layer==='*'||e.layer===layer))}
+function extents(ents){let xs=[],ys=[];ents.forEach(e=>{if(e.type==='CIRCLE'){xs.push(e.x-e.r,e.x+e.r);ys.push(e.y-e.r,e.y+e.r)}else if(e.type==='ARC'){xs.push(e.x-e.r,e.x+e.r);ys.push(e.y-e.r,e.y+e.r)}else entityPoints(e).forEach(p=>{xs.push(p.x);ys.push(p.y)})});if(!xs.length)return{minX:0,maxX:100,minY:0,maxY:100};return{minX:Math.min(...xs),maxX:Math.max(...xs),minY:Math.min(...ys),maxY:Math.max(...ys)}}
+function fitCAD(){cadBounds=extents(visibleEntities());drawCAD()}
+function drawCAD(){let c=$('cadCanvas');if(!c)return;let ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.fillStyle='#101c33';ctx.fillRect(0,0,w,h);let es=visibleEntities();if(!es.length){ctx.fillStyle='#d5a843';ctx.font='24px Tahoma';ctx.textAlign='center';ctx.fillText('فایل DXF را بارگذاری کنید',w/2,h/2);return}let b=cadBounds||extents(es),dx=b.maxX-b.minX||1,dy=b.maxY-b.minY||1,s=Math.min((w-70)/dx,(h-70)/dy),ox=(w-dx*s)/2-b.minX*s,oy=(h-dy*s)/2+b.maxY*s;function pt(p){return{x:ox+p.x*s,y:oy-p.y*s}}ctx.strokeStyle='#d5a843';ctx.lineWidth=1.5;es.forEach(e=>{ctx.beginPath();if(e.type==='CIRCLE'){let q=pt({x:e.x,y:e.y});ctx.arc(q.x,q.y,e.r*s,0,Math.PI*2)}else if(e.type==='ARC'){let q=pt({x:e.x,y:e.y});ctx.arc(q.x,q.y,e.r*s,-e.end*Math.PI/180,-e.start*Math.PI/180,true)}else{let ps=entityPoints(e);if(!ps.length)return;let q=pt(ps[0]);ctx.moveTo(q.x,q.y);ps.slice(1).forEach(p=>{q=pt(p);ctx.lineTo(q.x,q.y)});if(e.closed)ctx.closePath()}ctx.stroke()})}
+function measureCAD(){let kind=$('cadKind').value,es=visibleEntities().filter(e=>kind==='all'||e.type===kind),scale=+$('cadUnit').value*(+$('cadScale').value||1),length=0,area=0,count=0;es.forEach(e=>{count++;if(e.type==='LINE')length+=Math.hypot(e.x2-e.x,e.y2-e.y);if(e.type==='LWPOLYLINE'||e.type==='POLYLINE'){let ps=e.points||[];for(let i=1;i<ps.length;i++)length+=Math.hypot(ps[i].x-ps[i-1].x,ps[i].y-ps[i-1].y);if(e.closed&&ps.length>2){length+=Math.hypot(ps[0].x-ps.at(-1).x,ps[0].y-ps.at(-1).y);let a=0;for(let i=0;i<ps.length;i++){let q=ps[i],r=ps[(i+1)%ps.length];a+=q.x*r.y-r.x*q.y}area+=Math.abs(a/2)}}if(e.type==='CIRCLE'){length+=2*Math.PI*e.r;area+=Math.PI*e.r*e.r}if(e.type==='ARC'){let delta=((e.end-e.start)%360+360)%360;length+=e.r*delta*Math.PI/180}});cadMeasureResult={count,length:length*scale,area:area*scale*scale};$('cadMeasure').innerHTML=`تعداد عوارض: <strong>${fmt(count)}</strong><br>مجموع طول: <strong>${fmt(cadMeasureResult.length)} متر</strong><br>مجموع مساحت بسته و دایره‌ها: <strong>${fmt(cadMeasureResult.area)} مترمربع</strong>`;$('cadMeasure').classList.add('show')}
+function sendCADToMetre(){if(!cadMeasureResult)measureCAD();let name=$('cadItemName').value.trim()||'متره نقشه';if(cadMeasureResult.area>0)metres.push({name:name+' - مساحت',q:cadMeasureResult.area,unit:'مترمربع',p:0});if(cadMeasureResult.length>0)metres.push({name:name+' - طول',q:cadMeasureResult.length,unit:'مترطول',p:0});persist('metres');refresh();alert('مقادیر نقشه به متره افزوده شد؛ بهای واحد را در جدول متره تکمیل کنید.')}
+function exportCADCSV(){if(!cadEntities.length)return alert('ابتدا نقشه را بخوانید.');let rows=[['نوع','لایه','تعداد نقاط','بسته'],...cadEntities.map(e=>[e.type,e.layer,e.points?.length||'',e.closed?'بله':'خیر'])];download('dxf-entities.csv','\ufeff'+rows.map(r=>r.join(',')).join('\n'),'text/csv;charset=utf-8')}
+function download(name,content,type){let blob=new Blob([content],{type}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function backupData(){download('mohandes-masalih-backup.json',JSON.stringify(data,null,2),'application/json')}
+function restoreData(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let obj=JSON.parse(r.result);keys.forEach(k=>{if(Array.isArray(obj[k]))data[k]=obj[k];persist(k)});({metres,costs,projects,buys,prices,stocks,moves}=data);refresh();alert('بازیابی اطلاعات انجام شد.')}catch(e){alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f)}
+$('dxfFile').addEventListener('change',()=>{$('cadInfo').classList.remove('show')});
 renderCalcFields();refresh();
-</script>
-</body></html>
+</script></body></html>
